@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using WebApplication.Models;
 
 namespace Models
 {
@@ -30,5 +31,17 @@ namespace Models
             if (DB.Medias.ToList().Where(m => m.YoutubeId == YoutubeId && m.Id != Id).Any()) return false;
             return true;
         }
+
+        [JsonIgnore]
+        public List<Like> Likes => DB.Likes.ToList().Where(l => l.MediaId == Id).ToList();
+
+        [JsonIgnore]
+        public int LikesCount => Likes.Count;
+
+        [JsonIgnore]
+        public bool LikedByConnectedUser => Likes.Any(l => l.UserId == User.ConnectedUser.Id);
+
+        [JsonIgnore]
+        public string LikedByNames => string.Join(", ", Likes.Select(l => DB.Users.Get(l.UserId)?.Name).Where(n => n != null));
     }
 }
