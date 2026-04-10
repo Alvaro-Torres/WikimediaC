@@ -1,4 +1,5 @@
-﻿@{
+﻿@using DAL
+@{
     string controller = HttpContext.Current.Request.RequestContext.RouteData.Values["controller"].ToString().ToLower();
     string action = HttpContext.Current.Request.RequestContext.RouteData.Values["action"].ToString().ToLower();
     bool search = Session["Search"] != null ? (bool)Session["Search"] : false;
@@ -194,6 +195,14 @@
             <!-- Dynamically refreshed -->
             @{ Html.RenderPartial("GetMediasCategoriesList"); }
         </div>
+        <select class="section roundedBorder" onchange="window.location='/Medias/SetSearchUser?value=' + this.value">
+            <option value="0">-- Tous les usagers --</option>
+            @foreach (var user in DB.Users.ToList().Where(u => DB.Medias.ToList().Any(m => m.OwnerId == u.Id)))
+            {
+                int selectedUserId = Session["SelectedUserId"] != null ? (int)Session["SelectedUserId"] : 0;
+                <option value="@user.Id" @(selectedUserId == user.Id ? "selected" : "")>@user.Name</option>
+            }
+        </select>
     </div>
 }
 

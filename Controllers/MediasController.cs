@@ -33,12 +33,17 @@ public class MediasController : Controller
         if (Session["firstPageSize"] == null) Session["firstPageSize"] = 12;
         if (Session["pageSize"] == null) Session["pageSize"] = 3;
         if (Session["EndOfMedias"] == null) Session["EndOfMedias"] = false;
+
+        //on met cela, car _getItems() utilise Session["SelectedUserId"] pour filtrer les Medias selon l'utilisateur connecté
+        if (Session["SelectedUserId"] == null) Session["SelectedUserId"] = 0;
     }
 
     private void ResetMediasPaging()
     {
         Session["pageNum"] = 1;
         Session["EndOfMedias"] = false;
+
+        
     }
     private List<Media> _getItems(int index, int nbItems)
     {
@@ -63,7 +68,13 @@ public class MediasController : Controller
                 string SelectedCategory = (string)Session["SelectedCategory"];
                 if (SelectedCategory != "")
                     result = result.Where(c => c.Category == SelectedCategory);
+
+                int selectedUserId = (int)Session["SelectedUserId"];
+                if (selectedUserId != 0)
+                    result = result.Where(c => c.OwnerId == selectedUserId);
             }
+
+
 
 
             if ((bool)Session["SortAscending"])
@@ -108,6 +119,13 @@ public class MediasController : Controller
     {
         Session["firstPageSize"] = pageSize;
         return null; //  no need to respond
+    }
+
+    public ActionResult SetSearchUser(int value)
+    {
+        ResetMediasPaging();
+        Session["SelectedUserId"] = value;
+        return RedirectToAction("List");
     }
 
     public ActionResult getNextMediasPage()
