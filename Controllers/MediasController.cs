@@ -74,6 +74,8 @@ public class MediasController : Controller
                         result = result.OrderBy(c => c.Title); break;
                     case MediaSortBy.PublishDate:
                         result = result.OrderBy(c => c.PublishDate); break;
+                    case MediaSortBy.Likes:
+                        result = result.OrderBy(c => c.LikesCount); break;
                 }
             }
             else
@@ -84,6 +86,8 @@ public class MediasController : Controller
                         result = result.OrderByDescending(c => c.Title); break;
                     case MediaSortBy.PublishDate:
                         result = result.OrderByDescending(c => c.PublishDate); break;
+                    case MediaSortBy.Likes:
+                        result = result.OrderByDescending(c => c.LikesCount); break;
                 }
             }
             if (result.Count() < nbItems + index)
@@ -361,6 +365,10 @@ public class MediasController : Controller
             {
                 if (Media.OwnerId == Models.User.ConnectedUser.Id || Models.User.ConnectedUser.IsAdmin)
                 {
+                    var likes = DB.Likes.ToList().Where(l => l.MediaId == id).ToList();
+                    foreach (var like in likes)
+                        DB.Likes.Delete(like.Id);
+
                     DB.Medias.Delete(id);
                     return RedirectToAction("List");
                 }
@@ -368,6 +376,21 @@ public class MediasController : Controller
             }
         }
         return Redirect("/Accounts/Login?message=Accès illégal! &success=false");
+    }
+
+    public ActionResult ToggleMediaLike(int id)
+    {
+        int connectedId = Models.User.ConnectedUser.Id;
+        var existingLike = DB.Likes.ToList()
+            .FirstOrDefault(l => l.MediaId == id && l.UserId == connectedId);
+
+        if (existingLike != null)
+            DB.Likes.Delete(existingLike.Id);
+        else
+            DB.Likes.Add(new Models.Like { MediaId = id, UserId = connectedId });
+
+        DB.Medias.MarkHasChanged(); // triggers refresh for all users
+        return null;
     }
 
     // This action is meant to be called by an AJAX request

@@ -286,6 +286,11 @@ namespace Controllers
         {
             DB.Events.Add("DeleteProfil");
             User connectedUser = Models.User.ConnectedUser;
+
+            var likes = DB.Likes.ToList().Where(l => l.UserId == connectedUser.Id).ToList();
+            foreach (var like in likes)
+                DB.Likes.Delete(like.Id);
+
             DB.Users.Delete(connectedUser.Id);
             return RedirectToAction("Login?message=Votre compte a été effacé avec succès!");
         }
@@ -381,6 +386,11 @@ namespace Controllers
                 if (user != null)
                 {
                     DB.Events.Add("DeleteUser " + user.Name);
+
+                    var likes = DB.Likes.ToList().Where(l => l.UserId == id).ToList();
+                    foreach (var like in likes)
+                        DB.Likes.Delete(like.Id);
+
                     string message = "Votre compte a été effacé par l'administrateur du site.";
                     DB.Users.Delete(id);
                     AccountsEmailing.SendEmailUserStatusChanged(message, user);

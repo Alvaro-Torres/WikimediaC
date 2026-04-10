@@ -17,6 +17,17 @@
             <dd class="mediaTitle">
                 @Model.Title
             </dd>
+
+            <dd style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                <span title="@Model.LikedByNames" style="font-size:0.9em; color:gray; cursor:default">
+                    @Model.LikesCount 
+                </span>
+                <a href="#" class="toggleLikeCmd" mediaId="@Model.Id"
+                   title="@(Model.LikedByConnectedUser ? "Retirer mon j'aime" : "Ajouter un j'aime")"
+                   style="text-decoration:none; font-size:1.3em; line-height:1;">
+                    @(Model.LikedByConnectedUser ? "👍" : "🍔")
+                </a>
+            </dd>
             <dd>
                 @Helper.YoutubePlayer(Model.YoutubeId)
             </dd>

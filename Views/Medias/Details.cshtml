@@ -37,5 +37,16 @@
                 }
             }
         }
+
+        //rafraichissement du panel après un like/dislike pour mettre à jour le nombre de likes et l'état du bouton
+        function mediaDetailsPostRefresh() {
+            $(".toggleLikeCmd").off();
+            $(".toggleLikeCmd").click(function (e) {
+                e.preventDefault();
+                $.ajax({ url: "/Medias/ToggleMediaLike/" + $(this).attr("mediaId") });
+                mediaDetails_ARP.refresh(true);
+            });
+            highlightKeyword();
+        }
     </script>
 }

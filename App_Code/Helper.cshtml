@@ -1,4 +1,6 @@
-﻿@helper ImageLink(string controller, string action, string imageUrl, string imageClass, string title)
+﻿@using Models
+
+@helper ImageLink(string controller, string action, string imageUrl, string imageClass, string title)
 {
     var Url = new System.Web.Mvc.UrlHelper(HttpContext.Current.Request.RequestContext);
     <a href="@Url.Action(action, controller)">

@@ -25,11 +25,20 @@
                 <div class="mediaTitle ellipsis" style="margin-left: 4px; margin-right: 4px; font-size: 0.8em; font-weight: bold">
                     @media.Title
                 </div>
-                <div style="display: grid; grid-template-columns: auto 120px; align-items: last baseline ">
-
-                    <div style="margin-left: 4px; color: gray; font-size: 0.65em">@media.Category  @Helper.When(media.PublishDate) </div>
-
-                   
+                <div style="display: grid; grid-template-columns: auto 120px; align-items: last baseline">
+                    <div style="margin-left: 4px; color: gray; font-size: 0.65em">
+                        @media.Category  @Helper.When(media.PublishDate)
+                    </div>
+                    <div style="display:flex; align-items:center; gap:4px; justify-content:flex-end; padding-right:4px;">
+                        <span title="@media.LikedByNames" style="font-size:0.75em; color:gray; cursor:default">
+                            @media.LikesCount 
+                        </span>
+                        <a href="#" class="toggleLikeCmd" mediaId="@media.Id"
+                           title="@(media.LikedByConnectedUser ? "Retirer mon j'aime" : "Ajouter un j'aime")"
+                           style="text-decoration:none; font-size:1.1em; line-height:1;">
+                            @(media.LikedByConnectedUser ? "👍" : "🍔")
+                        </a>
+                    </div>
                 </div>
             </div>
         }
